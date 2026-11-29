@@ -30,6 +30,7 @@ a-lang
 aalhendi
 aaron-ang
 abdurrahmanski
+abhinavgautam01
 abudvytis
 adrum
 agoodkind
@@ -167,6 +168,7 @@ gagbo
 ghdtjdwn
 ghokun
 gmile
+goetzc
 gordonbondon
 -gotar No HITL
 gotenksin
@@ -211,6 +213,7 @@ jin-eden
 -jischeng
 jmcgover
 jmr
+joariasl
 johnrichardrinehart
 johnslavik
 jordandm
@@ -251,6 +254,7 @@ liby
 linustalacko
 locriani
 lonsagisawa
+lordversa
 lotheac
 louisunlimited
 luisnquin
@@ -406,6 +410,7 @@ thomasfedb
 thoutbeckers
 ticclick
 tnagatomi
+tomups
 tonypapousek
 toppk
 tothedarktowercame

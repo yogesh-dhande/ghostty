@@ -277,6 +277,8 @@ pub fn needsConfirmQuit(self: *const App) bool {
 
 /// Drain the mailbox.
 fn drainMailbox(self: *App) !void {
+    defer self.flushScreenChangeNotifications();
+
     while (self.mailbox.pop(global.io())) |message| {
         if (comptime std.log.logEnabled(.debug, .app)) {
             switch (message) {
@@ -287,6 +289,12 @@ fn drainMailbox(self: *App) !void {
         switch (message) {
             .surface_message => |msg| try self.surfaceMessage(msg.surface_id, msg.message),
         }
+    }
+}
+
+fn flushScreenChangeNotifications(self: *App) void {
+    for (self.surfaces.items) |surface| {
+        surface.core().flushScreenChangeNotification();
     }
 }
 

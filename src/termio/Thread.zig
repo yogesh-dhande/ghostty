@@ -479,8 +479,12 @@ fn drainMailbox(
     var redraw: bool = false;
     var first_err: ?anyerror = null;
     while (mailbox.pop(global.io())) |message| {
-        // If we have a message we always redraw
-        redraw = true;
+        // Writes to the pty don't change anything we draw, and whatever
+        // the child prints in response queues its own redraw.
+        redraw = redraw or switch (message) {
+            .write_small, .write_stable, .write_alloc => false,
+            else => true,
+        };
 
         log.debug("mailbox message={s}", .{@tagName(message)});
         self.handleMessage(cb, message) catch |err| {

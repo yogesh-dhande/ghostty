@@ -127,12 +127,9 @@ fn feed(t: *Terminal, bytes: []const u8) void {
     s.nextSlice(bytes);
 }
 
-/// The clear as a direct edit, which the tests compare the bytes against. Away
-/// from a prompt it is the edit `Termio.clearScreen` performs. At a prompt it is
-/// the full clear Ghostty intends (ghostty-org/ghostty#970): `Termio.clearScreen`
-/// erases the scrollback before the screen, and at a marked prompt the screen
-/// erase first scrolls the screen into the scrollback, where it stays (the
-/// `TODO: fix this` there).
+/// The clear as a direct edit, which the tests compare the bytes against: the
+/// edit `Termio.clearScreen` performs. At a prompt that is the full clear
+/// (ghostty-org/ghostty#970), the screen erased before the scrollback.
 fn clearDirectly(t: *Terminal) void {
     if (t.screens.active_key == .alternate) return;
     t.screens.active.clearSelection();
